@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farmer Marketplace Portal</title>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e0f7e9, #cfe3ff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #006400;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #004b23;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      color: #333;
+    }
+
+    /* ROLE CARDS */
+    .role-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 60px auto;
+      width: 90%;
+    }
+
+    .card {
+      width: 320px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      background-color: white;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-body h5 {
+      margin: 10px 0;
+      font-size: 1.3rem;
+      color: #004b23;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .card-body a {
+      display: inline-block;
+      background: #006400;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .card-body a:hover {
+      background: #004b23;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #004b23;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 100px;
+      border-top: 5px solid #52b788;
+    }
+
+    @media screen and (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      nav ul li {
+        margin: 10px 0;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .role-cards {
+        gap: 20px;
+      }
+
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo"><a href="{% url 'unified_home' %}" style="color:white;text-decoration:none;">Farmer Marketplace</a></div>
+    <ul>
+      <li><a href="{% url 'unified_home' %}">Home</a></li>
+      <li><a href="{% url 'register_farmer' %}">Farmer Registration</a></li>
+      <li><a href="{% url 'consumer_login' %}">Consumer Login</a></li>
+      <li><a href="{% url 'search_crop' %}">Crop Search</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Welcome to Farmer Marketplace</h1>
+    <p>Connecting farmers and consumers for a better agricultural economy.</p>
+  </section>
+
+  <!-- ROLE CARDS -->
+  <div class="role-cards">
+    <!-- Farmer Card -->
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2020/06/29/09/28/farmer-5353556_960_720.jpg" alt="Farmer">
+      <div class="card-body">
+        <h5>Join as a Farmer</h5>
+        <p>Register or log in to list your crops, set prices, and reach new customers.</p>
+        {% if user.is_authenticated and user.profile.role == 'farmer' %}
+          <a href="{% url 'farmer_dashboard' %}">Go to Dashboard</a>
+        {% else %}
+          <a href="{% url 'register_farmer' %}">Register as Farmer</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Consumer Card -->
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2015/08/28/11/24/market-911834_960_720.jpg" alt="Consumer">
+      <div class="card-body">
+        <h5>Join as a Consumer</h5>
+        <p>Log in to explore and buy fresh crops directly from local farmers.</p>
+        {% if user.is_authenticated and user.profile.role == 'consumer' %}
+          <a href="{% url 'consumer_dashboard' %}">Go to Dashboard</a>
+        {% else %}
+          <a href="{% url 'consumer_login' %}">Login as Consumer</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Farmer Marketplace — Empowering Farmers & Consumers Alike
+  </footer>
+</body>
+</html>

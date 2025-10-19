@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Consumer Registration</title></head>
+<body>
+<h2>Register as Consumer</h2>
+<form method="POST">
+  {% csrf_token %}
+  <label>Username:</label><input name="username" required><br>
+  <label>Password:</label><input type="password" name="password" required><br>
+  <label>Address:</label><input name="address" required><br>
+  <label>City:</label><input name="city" required><br>
+  <label>Pincode:</label><input name="pincode" required><br>
+  <label>Contact:</label><input name="contact" required><br>
+  <input type="submit" value="Register">
+</form>
+</body>
+</html>

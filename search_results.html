@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Crop</title>
+</head>
+<body>
+  <h2>Search Crop</h2>
+  <form method="GET">
+    <input type="text" name="crop_name" placeholder="Enter crop name">
+    <input type="text" name="city" placeholder="Your city">
+    <input type="submit" value="Search">
+  </form>
+
+  <ul>
+    {% for crop in crops %}
+      <li>{{ crop.crop_name }} - ₹{{ crop.price_per_kg }} per kg ({{ crop.location }}) by {{ crop.farmer.name }}</li>
+    {% empty %}
+      <li>No crops found near you.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
